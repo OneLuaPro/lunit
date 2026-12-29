@@ -16,8 +16,8 @@
 # Available architectures (-A ...) are: Win32, x64, ARM, ARM64
 #
 # Note: As lunit does not comprise any files to be compiled and linked (just
-# files to be installed properly) the mention of architecture or config is
-# somewhat arbitrary.
+# the documentation to be created and files to be installed) the mention of
+# architecture or config is somewhat arbitrary.
 
 # ------------------------------------------------------------------------------
 # General definitions
@@ -57,8 +57,7 @@ project(lunit C)
 # ------------------------------------------------------------------------------
 # Other settings
 set(CMAKE_VERBOSE_MAKEFILE OFF)
-# lunit has nothing to build, only some files to install
-set(CMAKE_SKIP_INSTALL_ALL_DEPENDENCY TRUE)
+# "install" also builds, because the documentation has to be created first
 
 # ------------------------------------------------------------------------------
 # Setup GNU-alike installatin directories
@@ -72,8 +71,40 @@ set(INSTALL_TOP_LDIR
   ${INSTALL_DATAROOTDIR}/lua/${liblua_VERSION_MAJOR}.${liblua_VERSION_MINOR})
 
 # ------------------------------------------------------------------------------
-# Install lunit files and docs
+# Documentation (Pandoc)
+# lunit.html is made from README.md. The filter doc/lunit.lua compares it with
+# lua/lunit.lua, which also contains the version.
+find_program(PANDOC_EXECUTABLE pandoc DOC "Path to pandoc executable")
+if(PANDOC_EXECUTABLE)
+  file(STRINGS lua/lunit.lua LUNIT_VERSION REGEX "^lunit [0-9.]+$")
+  if(NOT LUNIT_VERSION)
+    message(FATAL_ERROR "No version found in lua/lunit.lua.")
+  endif()
+  string(REPLACE "lunit " "" LUNIT_VERSION "${LUNIT_VERSION}")
+  message(STATUS "lunit version         : ${LUNIT_VERSION}")
+  set(LUNIT_HTML "${PROJECT_BINARY_DIR}/lunit.html")
+  add_custom_command(
+    OUTPUT "${LUNIT_HTML}"
+    COMMAND ${PANDOC_EXECUTABLE} README.md -f gfm -t html5 -s
+    --shift-heading-level-by=-1 --toc --toc-depth=2
+    --metadata lang=en "--metadata=date:Version ${LUNIT_VERSION}"
+    --metadata source=lua/lunit.lua --lua-filter doc/lunit.lua
+    --embed-resources --css doc/lunit.css -o "${LUNIT_HTML}"
+    DEPENDS README.md lua/lunit.lua doc/lunit.lua doc/lunit.css CMakeLists.txt
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    COMMENT "Converting README.md to lunit.html"
+    VERBATIM
+  )
+  add_custom_target(lunit_doc ALL DEPENDS "${LUNIT_HTML}")
+  install(FILES "${LUNIT_HTML}" DESTINATION ${INSTALL_DOCDIR})
+elseif(WIN32)
+  message(FATAL_ERROR "Pandoc not found, it is needed to create lunit.html.")
+else()
+  message(STATUS "Pandoc not found, lunit.html is not created.")
+endif()
+
+# ------------------------------------------------------------------------------
+# Install lunit files, examples and tests
 install(DIRECTORY lua/ DESTINATION ${INSTALL_TOP_LDIR})
-install(FILES README.html DESTINATION ${INSTALL_DOCDIR})
 install(DIRECTORY examples DESTINATION ${INSTALL_DOCDIR})
 install(DIRECTORY test DESTINATION ${INSTALL_DOCDIR})

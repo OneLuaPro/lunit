@@ -11,6 +11,8 @@ OneLuaPro, not released by lunitx:
         - assert_pass() and assert_error_match() show the message of an
           assertion that failed inside the function.
         - test/regression.lua tests all this
+        - New manual for Lua 5.5 in README.md. CMake makes lunit.html from it and
+          compares it with the functions and options of lunit.lua.
 
 Release 0.8.2:
         Tested compatibility with Lua 5.5, and adjusted rockspec
