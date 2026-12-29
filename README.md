@@ -411,18 +411,6 @@ local lunit = require "lunitx"
 local _ENV = lunit.TEST_CASE "my_testcase"
 ```
 
-## Differences to lunitx
-
-OneLuaPro corrects some errors of lunitx 0.8.2:
-
-- Test cases with the same name are merged. The original keeps only the tests of the last one and does not mention the others.
-- The traceback of an error contains at most 21 levels. After an endless recursion the original needs many minutes.
-- `--help` works.
-- Messages name the right line in a coroutine and after a tail call.
-- `assert_pass` and `assert_error_match` show the message of an assertion that has failed inside `func`.
-
-The file [CHANGES](https://github.com/OneLuaPro/lunit/blob/master/CHANGES) contains the history of all versions.
-
 ## Files and license
 
 The documentation folder of OneLuaPro contains some [examples](examples) and the [tests of lunit itself](test):
@@ -431,5 +419,7 @@ The documentation folder of OneLuaPro contains some [examples](examples) and the
 lua selftest.lua
 lua regression.lua
 ```
+
+The file [CHANGES](https://github.com/OneLuaPro/lunit/blob/master/CHANGES) contains the history of all versions.
 
 lunit is free software under the [MIT license](https://github.com/OneLuaPro/lunit/blob/master/LICENSE). Copyright 2004-2010 Michael Roth, 2011-2018 Doug Currie, 2026 The OneLuaPro project authors.

@@ -799,7 +799,7 @@ function main(argv)
       testpatterns[#testpatterns+1] = arg
     elseif arg == "--help" or arg == "-h" then
         print[[
-lunit 0.8.2
+lunit 0.8.3
 Copyright (c) 2004-2010 Michael Roth <mroth@nessie.de>
 Copyright (c) 2011-2015 Doug Currie
 This program comes WITHOUT WARRANTY OF ANY KIND.

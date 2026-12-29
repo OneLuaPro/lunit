@@ -1,6 +1,6 @@
 -- regression.lua
 --
--- Tests for errors in lunit that OneLuaPro has corrected. Most of them are
+-- Tests for errors in lunit corrected in release 0.8.3. Most of them are
 -- about the output and the exit code of a whole test run, so each script runs
 -- in a Lua process of its own.
 --
